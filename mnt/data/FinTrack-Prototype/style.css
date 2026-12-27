@@ -1,0 +1,1553 @@
+/* =========================================
+   FINTRACK - SOFT BLUE FINTECH REDESIGN
+   ========================================= */
+
+:root {
+  --ink: #263653;
+  --muted: #8996ad;
+  --blue: #7899dc;
+  --blue-dark: #557bc7;
+  --blue-light: #eaf1ff;
+  --lavender: #eee8fb;
+  --pink: #e6a9c2;
+  --green: #81bba4;
+  --line: #edf0f7;
+  --bg: #f6f8fd;
+  --white: #ffffff;
+  --shadow: 0 8px 28px rgba(58, 79, 125, 0.055);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 255px;
+  background: var(--white);
+  border-right: 1px solid var(--line);
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 10;
+  box-shadow: 4px 0 20px rgba(50, 70, 110, 0.025);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font:
+    800 25px "Manrope",
+    sans-serif;
+  color: #496aa8;
+  padding: 0 12px 43px;
+  letter-spacing: -1px;
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #dfeaff, #eee7ff);
+  color: #6388d0;
+  font-size: 23px;
+  box-shadow: 0 5px 13px rgba(111, 143, 207, 0.12);
+}
+
+.side-label {
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  color: #a5afc1;
+  font-weight: 700;
+  padding: 0 14px 13px;
+}
+
+.nav-item {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 14px 15px;
+  margin: 4px 0;
+  text-align: left;
+  border-radius: 12px;
+  color: #8490a6;
+  font:
+    600 13px "DM Sans",
+    sans-serif;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.nav-item span {
+  display: inline-block;
+  width: 30px;
+  font-size: 19px;
+  vertical-align: middle;
+}
+
+.nav-item:hover {
+  background: #f5f7fd;
+  color: var(--blue-dark);
+  transform: translateX(2px);
+}
+
+.nav-item.active {
+  background: linear-gradient(110deg, #eaf1ff, #f0edfc);
+  color: #5579c3;
+  box-shadow: inset 3px 0 0 #7e9ce0;
+}
+
+.side-bottom {
+  margin-top: auto;
+}
+
+.help-card {
+  background: linear-gradient(145deg, #eaf2ff, #f1eafb);
+  border: 1px solid #e9edfa;
+  border-radius: 18px;
+  padding: 19px;
+  color: #556c9a;
+  margin-bottom: 19px;
+}
+
+.help-icon {
+  font-size: 25px;
+  color: #7898d7;
+  margin-bottom: 11px;
+}
+
+.help-card b {
+  font:
+    700 15px "Manrope",
+    sans-serif;
+  line-height: 1.5;
+}
+
+.help-card p {
+  font-size: 11px;
+  line-height: 1.7;
+  color: #8492af;
+  margin-bottom: 0;
+}
+
+.profile-mini {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border-top: 1px solid var(--line);
+  padding: 19px 5px 0;
+  font-size: 12px;
+}
+
+.profile-mini small {
+  display: block;
+  color: #a0a8b7;
+  margin-top: 4px;
+}
+
+.avatar {
+  background: linear-gradient(135deg, #dce8ff, #e9e1fa);
+  color: #5478bc;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.dots {
+  margin-left: auto;
+  color: #aab2c0;
+}
+
+/* MAIN CONTENT */
+
+.main {
+  margin-left: 255px;
+  width: calc(100% - 255px);
+  padding: 35px 4%;
+  max-width: 1650px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  gap: 15px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #9aa8bf;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+h1 {
+  font:
+    800 29px "Manrope",
+    sans-serif;
+  margin: 0;
+  letter-spacing: -1px;
+  color: #293a59;
+}
+
+.top-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.date-chip {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 12px 15px;
+  font-size: 12px;
+  color: #8290a8;
+}
+
+.primary {
+  border: 0;
+  background: linear-gradient(135deg, #829fe0, #7190d2);
+  color: white;
+  border-radius: 11px;
+  padding: 13px 18px;
+  font:
+    700 12px "DM Sans",
+    sans-serif;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(111, 143, 207, 0.22);
+  transition: all 0.25s ease;
+}
+
+.primary:hover {
+  background: linear-gradient(135deg, #7190d2, #5879bd);
+  transform: translateY(-2px);
+  box-shadow: 0 9px 19px rgba(111, 143, 207, 0.25);
+}
+
+.primary:active {
+  transform: translateY(0);
+}
+
+.page {
+  display: none;
+  animation: pageEnter 0.3s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* WELCOME BANNER */
+
+.welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(110deg, #e8f0ff, #f0edfb);
+  border: 1px solid #e9edfa;
+  border-radius: 20px;
+  padding: 24px 28px;
+  margin-bottom: 22px;
+  overflow: hidden;
+  position: relative;
+}
+
+.welcome h2 {
+  font:
+    700 21px "Manrope",
+    sans-serif;
+  margin: 0 0 8px;
+  color: #40577f;
+}
+
+.welcome h2 span {
+  color: #a18ad9;
+}
+
+.welcome p {
+  font-size: 12px;
+  color: #8996ad;
+  margin: 0;
+}
+
+.welcome-art {
+  font-size: 48px;
+  color: #9eb4e9;
+  position: relative;
+  padding-right: 25px;
+}
+
+.welcome-art span {
+  font-size: 25px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: #bca8e9;
+}
+
+/* STATISTIC CARDS */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.stat-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 23px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(58, 79, 125, 0.09);
+}
+
+.stat-head {
+  font-size: 12px;
+  color: #8793a8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-symbol {
+  width: 35px;
+  height: 35px;
+  border-radius: 11px;
+  background: #edf3ff;
+  display: grid;
+  place-items: center;
+  color: #7899df;
+  font-size: 18px;
+}
+
+.income-symbol {
+  background: #edf8f3;
+  color: #76b39a;
+}
+
+.expense-symbol {
+  background: #fff0f5;
+  color: #d895b1;
+}
+
+.stat-card h2 {
+  font:
+    800 23px "Manrope",
+    sans-serif;
+  margin: 20px 0 10px;
+  letter-spacing: -0.7px;
+  color: #2d3e5c;
+  overflow-wrap: anywhere;
+}
+
+.stat-foot {
+  font-size: 11px;
+  color: #9aa5b5;
+}
+
+.balance {
+  background: linear-gradient(135deg, #7295d9, #92a9e7);
+  color: white;
+  border: 0;
+}
+
+.balance .stat-head,
+.balance .stat-foot {
+  color: #e9efff;
+}
+
+.balance .stat-card h2,
+.stat-card.balance h2 {
+  color: white;
+}
+
+.balance .stat-symbol {
+  background: #ffffff2a;
+  color: white;
+}
+
+.balance-wave {
+  position: absolute;
+  right: 15px;
+  bottom: -30px;
+  font-size: 90px;
+  color: #ffffff22;
+  pointer-events: none;
+}
+
+.green-dot,
+.pink-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #83b9a5;
+  margin-right: 5px;
+}
+
+.pink-dot {
+  background: #e3a1bb;
+}
+
+/* CHARTS AND PANELS */
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  padding: 23px;
+  box-shadow: var(--shadow);
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+
+.panel-heading h3 {
+  font:
+    700 15px "Manrope",
+    sans-serif;
+  margin: 0 0 6px;
+  color: #344563;
+}
+
+.panel-heading p {
+  font-size: 11px;
+  color: #9aa5b5;
+  margin: 0;
+}
+
+.pill {
+  background: #f1f4fc;
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: 10px;
+  color: #8291ac;
+}
+
+.chart-panel canvas {
+  max-height: 250px;
+}
+
+.category-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-top: 14px;
+  font-size: 10px;
+  color: #8290a5;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.recent-panel {
+  margin-bottom: 22px;
+}
+
+.text-btn {
+  border: 0;
+  background: none;
+  color: #6b8bd0;
+  font:
+    600 12px "DM Sans",
+    sans-serif;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.text-btn:hover {
+  color: #405f9e;
+}
+
+/* TRANSACTION ROWS */
+
+.transaction-row {
+  display: flex;
+  align-items: center;
+  padding: 14px 2px;
+  border-bottom: 1px solid #f0f2f8;
+  gap: 13px;
+}
+
+.transaction-row:last-child {
+  border-bottom: 0;
+}
+
+.trans-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: #eff4ff;
+  display: grid;
+  place-items: center;
+  color: #7595d9;
+  font-size: 17px;
+}
+
+.trans-icon.income {
+  background: #edf8f3;
+  color: #7eb49e;
+}
+
+.trans-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.trans-info b {
+  font-size: 12px;
+  display: block;
+  color: #40506b;
+  overflow-wrap: anywhere;
+}
+
+.trans-info small {
+  font-size: 10px;
+  color: #9ba5b5;
+  display: block;
+  margin-top: 5px;
+  line-height: 1.5;
+}
+
+.trans-amount {
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.trans-amount.income {
+  color: #76ae96;
+}
+
+.trans-amount.expense {
+  color: #d48ca7;
+}
+
+.empty {
+  padding: 32px 15px;
+  text-align: center;
+  color: #a0a9b9;
+  font-size: 12px;
+}
+
+/* TRANSACTION FORM */
+
+.form-panel {
+  max-width: 760px;
+  margin: 12px auto;
+  padding: 28px;
+}
+
+.type-switch {
+  display: flex;
+  background: #f1f4fb;
+  border-radius: 12px;
+  padding: 5px;
+  margin-bottom: 25px;
+}
+
+.type-btn {
+  flex: 1;
+  border: 0;
+  border-radius: 9px;
+  padding: 13px;
+  background: transparent;
+  color: #8290a5;
+  font:
+    600 13px "DM Sans",
+    sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.type-btn.selected {
+  background: white;
+  color: #6385cd;
+  box-shadow: 0 3px 10px rgba(36, 50, 75, 0.07);
+}
+
+form label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #738198;
+  margin-bottom: 18px;
+}
+
+form input,
+form select,
+.history-tools input,
+.history-tools select {
+  width: 100%;
+  margin-top: 9px;
+  border: 1px solid #e7ebf3;
+  border-radius: 11px;
+  padding: 14px 15px;
+  font:
+    13px "DM Sans",
+    sans-serif;
+  color: var(--ink);
+  background: #fff;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+form input:focus,
+form select:focus,
+.history-tools input:focus,
+.history-tools select:focus {
+  border-color: #8eabe9;
+  box-shadow: 0 0 0 4px rgba(142, 171, 233, 0.13);
+}
+
+form input::placeholder,
+.history-tools input::placeholder {
+  color: #b1bac9;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 17px;
+}
+
+.submit-btn {
+  width: 100%;
+  margin-top: 5px;
+  padding: 15px;
+}
+
+/* HISTORY */
+
+.history-tools {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.history-tools input {
+  margin: 0;
+  flex: 1;
+}
+
+.history-tools select {
+  width: 190px;
+  margin: 0;
+}
+
+.report-chart {
+  max-width: 700px;
+}
+
+/* NOTIFICATION */
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #344766;
+  color: white;
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-size: 12px;
+  box-shadow: 0 10px 30px #0002;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: 0.25s;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+button:focus-visible {
+  outline: 3px solid rgba(120, 153, 220, 0.4);
+  outline-offset: 3px;
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+  .sidebar {
+    width: 215px;
+  }
+
+  .main {
+    margin-left: 215px;
+    width: calc(100% - 215px);
+    padding: 27px 3%;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    gap: 11px;
+  }
+
+  .stat-card {
+    padding: 18px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .sidebar {
+    width: 68px;
+    padding: 19px 8px;
+  }
+
+  .brand {
+    padding: 0 5px 28px;
+    font-size: 0;
+  }
+
+  .brand-icon {
+    font-size: 22px;
+  }
+
+    .side-label {
+        display: none;
+    }
+
+    .nav-item {
+        display: block;
+    }
+
+  .nav-item {
+    font-size: 0;
+    text-align: center;
+    padding: 13px 6px;
+  }
+
+  .nav-item span {
+    width: auto;
+    font-size: 20px;
+  }
+
+  .help-card,
+  .profile-mini {
+    display: none;
+  }
+
+  .main {
+    margin-left: 68px;
+    width: calc(100% - 68px);
+    padding: 21px 14px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .top-actions {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .date-chip {
+    display: none;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  .eyebrow {
+    font-size: 8px;
+  }
+
+  .top-actions .primary {
+    padding: 11px 12px;
+    font-size: 10px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome {
+    padding: 19px;
+  }
+
+  .welcome h2 {
+    font-size: 17px;
+  }
+
+  .welcome-art {
+    font-size: 34px;
+    padding-right: 10px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .history-tools {
+    flex-direction: column;
+  }
+
+  .history-tools select {
+    width: 100%;
+  }
+
+  .panel {
+    padding: 17px;
+  }
+
+  .form-panel {
+    padding: 19px;
+  }
+
+  .transaction-row {
+    gap: 9px;
+  }
+
+  .trans-icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .trans-amount {
+    font-size: 10px;
+  }
+
+  .toast {
+    left: 80px;
+    right: 14px;
+    bottom: 15px;
+    text-align: center;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .main {
+    padding: 17px 10px;
+  }
+
+  .top-actions .primary {
+    padding: 10px;
+  }
+
+  .stat-card h2 {
+    font-size: 20px;
+  }
+
+  .panel-heading h3 {
+    font-size: 13px;
+  }
+}
+
+/* REDUCE MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* =================================
+   FINTRACK - TYPOGRAPHY UPGRADE
+================================= */
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.2px;
+}
+
+/* Judul dan heading */
+h1, h2, h3, h4,
+.page-title,
+.panel-title,
+.sidebar-brand {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    color: #263653;
+}
+
+/* Judul halaman */
+#pageTitle {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+/* Angka saldo dan statistik */
+.stat-card h2,
+.stat-card h3,
+.stat-card strong,
+.stat-card .amount {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #263653;
+}
+
+/* Navigasi sidebar */
+.nav-item {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+}
+
+/* Label dan keterangan */
+label,
+small,
+.caption,
+.date-chip {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+}
+
+/* Nama transaksi */
+.transaction-row b {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    color: #344563;
+}
+
+/* Nominal transaksi */
+.trans-amount {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+}
+
+/* Tombol */
+button {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+}
+
+
+/* =================================
+   FINTRACK - PREMIUM STAT CARDS
+================================= */
+
+.stat-card {
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+
+    border: 1px solid rgba(138, 168, 232, 0.10);
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 12px 28px rgba(94, 125, 190, 0.12);
+}
+
+.stat-card h2,
+.stat-card h3,
+.stat-card strong,
+.stat-card .amount {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.stat-card p {
+    font-weight: 600;
+    letter-spacing: -0.2px;
+}
+
+
+/* =================================
+   FINTRACK - PREMIUM CHART DESIGN
+================================= */
+
+/* Kartu grafik */
+.panel {
+    background: #ffffff;
+    border: 1px solid rgba(138, 168, 232, 0.12);
+    border-radius: 22px;
+    box-shadow: 0 5px 20px rgba(75, 100, 150, 0.045);
+    transition: box-shadow 0.25s ease;
+}
+
+.panel:hover {
+    box-shadow: 0 10px 28px rgba(75, 100, 150, 0.09);
+}
+
+/* Judul grafik */
+.panel h3,
+.panel h4 {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    color: #344563;
+    letter-spacing: -0.5px;
+}
+
+/* Keterangan grafik */
+.panel p {
+    color: #929db0;
+    font-weight: 500;
+}
+
+/* Ukuran grafik */
+#flowChart,
+#categoryChart,
+#reportCategory {
+    width: 100% !important;
+    max-height: 280px;
+}
+
+/* Legenda grafik */
+.legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 6px;
+}
+
+/* Tampilan layar kecil */
+@media (max-width: 768px) {
+    .panel {
+        border-radius: 18px;
+    }
+
+    #flowChart,
+    #categoryChart,
+    #reportCategory {
+        max-height: 240px;
+    }
+}
+
+
+/* =================================
+   FINTRACK - TRANSACTION FORM
+================================= */
+
+#transactionForm {
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* Label formulir */
+#transactionForm label {
+    display: block;
+    color: #52627e;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+/* Input, pilihan kategori, dan catatan */
+#transactionForm input,
+#transactionForm select,
+#transactionForm textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #e4eaf5;
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: #fbfcff;
+    color: #344563;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+/* Saat kolom dipilih */
+#transactionForm input:focus,
+#transactionForm select:focus,
+#transactionForm textarea:focus {
+    border-color: #89a8e5;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(137, 168, 229, 0.12);
+}
+
+/* Placeholder */
+#transactionForm input::placeholder,
+#transactionForm textarea::placeholder {
+    color: #aab4c5;
+    font-weight: 400;
+}
+
+/* Tombol jenis transaksi */
+.type-btn {
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.type-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Tombol yang dipilih */
+.type-btn.selected {
+    box-shadow: 0 4px 12px rgba(105, 139, 205, 0.15);
+}
+
+/* Tombol di dalam formulir */
+#transactionForm button[type="submit"] {
+    border: none;
+    border-radius: 12px;
+    padding: 13px 22px;
+    background: linear-gradient(135deg, #86a6e3, #a9a5e8);
+    color: #ffffff;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#transactionForm button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(119, 143, 207, 0.25);
+}
+
+/* =================================
+   FINTRACK - TRANSACTION HISTORY
+================================= */
+
+/* Baris transaksi */
+.transaction-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 14px;
+    border-bottom: 1px solid #edf1f8;
+    transition: background 0.2s ease;
+}
+
+.transaction-row:hover {
+    background: #f8faff;
+    border-radius: 12px;
+}
+
+/* Ikon transaksi */
+.trans-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: #fceef2;
+    color: #d98ba5;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.trans-icon.income {
+    background: #eaf7f1;
+    color: #75b99b;
+}
+
+/* Informasi transaksi */
+.trans-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.trans-info b {
+    display: block;
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #344563;
+    margin-bottom: 5px;
+}
+
+.trans-info small {
+    color: #98a3b5;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Nominal transaksi */
+.trans-amount {
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.trans-amount.income {
+    color: #68aa8d;
+}
+
+.trans-amount.expense {
+    color: #d78da6;
+}
+
+/* Tombol hapus */
+.text-btn {
+    border: none;
+    background: transparent;
+    color: #a8b2c3;
+    font-size: 20px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.text-btn:hover {
+    color: #df829c;
+}
+
+/* Tampilan kosong */
+.empty {
+    padding: 28px 16px;
+    text-align: center;
+    color: #9aa6b8;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Pencarian dan filter */
+#search,
+#filter {
+    border: 1px solid #e4eaf5;
+    border-radius: 11px;
+    padding: 11px 14px;
+    background: #fbfcff;
+    color: #52627e;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+#search:focus,
+#filter:focus {
+    border-color: #89a8e5;
+    box-shadow: 0 0 0 4px rgba(137, 168, 229, 0.12);
+}
+
+
+/* =================================
+   FINTRACK - REPORT PAGE
+================================= */
+
+/* Kartu ringkasan laporan */
+#reports .stat-card {
+    border-radius: 20px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #edf1f8;
+    box-shadow: 0 5px 18px rgba(75, 100, 150, 0.05);
+    transition: all 0.25s ease;
+}
+
+#reports .stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(75, 100, 150, 0.10);
+}
+
+/* Angka laporan */
+#reports .stat-card h2,
+#reports .stat-card h3,
+#reports .stat-card strong,
+#reports .stat-card .amount {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #344563;
+}
+
+/* Keterangan laporan */
+#reports .stat-card p {
+    font-size: 13px;
+    font-weight: 600;
+    color: #929db0;
+}
+
+/* Panel grafik laporan */
+#reports .panel {
+    border-radius: 22px;
+    background: #ffffff;
+    border: 1px solid #edf1f8;
+    box-shadow: 0 5px 20px rgba(75, 100, 150, 0.05);
+}
+
+/* Judul laporan */
+#reports h2,
+#reports h3,
+#reports h4 {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    color: #344563;
+    letter-spacing: -0.5px;
+}
+
+/* Grafik laporan */
+#reportCategory {
+    max-height: 300px;
+}
+
+/* AUTHENTICATION PAGE */
+.auth-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: linear-gradient(135deg, #eef4ff, #f8f5ff);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 38px;
+    background: #ffffff;
+    border: 1px solid #e8ecf5;
+    border-radius: 22px;
+    box-shadow: 0 18px 55px rgba(66, 87, 130, 0.10);
+}
+
+.auth-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 35px;
+    color: #526fce;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.auth-brand-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: #edf1ff;
+}
+
+.auth-heading {
+    margin-bottom: 28px;
+}
+
+.auth-heading h1 {
+    margin: 0 0 9px;
+    color: #26334f;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.auth-heading p {
+    margin: 0;
+    color: #8490a8;
+    font-size: 14px;
+}
+
+#authForm {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+#authForm label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #46536d;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+#authForm input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid #e1e6f0;
+    border-radius: 11px;
+    outline: none;
+    background: #fbfcff;
+    color: #26334f;
+    font: inherit;
+}
+
+#authForm input:focus {
+    border-color: #8198e8;
+    box-shadow: 0 0 0 3px rgba(129, 152, 232, 0.12);
+}
+
+.auth-submit {
+    width: 100%;
+    margin-top: 5px;
+    padding: 14px;
+    border: none;
+    border-radius: 11px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.auth-switch {
+    margin-top: 24px;
+    color: #8490a8;
+    text-align: center;
+    font-size: 14px;
+}
+
+.auth-switch button {
+    border: none;
+    background: transparent;
+    color: #617bd5;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.auth-message {
+    min-height: 18px;
+    margin: 12px 0 0;
+    color: #d45d70;
+    text-align: center;
+    font-size: 13px;
+}
+
+.app-shell.auth-hidden {
+    display: none;
+}
+
+.auth-screen.auth-hidden {
+    display: none;
+}
+
+/* Logout Button */
+.logout-btn {
+    width: 100%;
+    margin-top: 14px;
+    padding: 11px 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    background: #f3f6fc;
+    color: #71809b;
+
+    border: 1px solid #e6ebf5;
+    border-radius: 12px;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.logout-btn::before {
+    content: "↪";
+    font-size: 17px;
+    line-height: 1;
+}
+
+.logout-btn:hover {
+    background: #eef1ff;
+    color: #6376c8;
+    border-color: #dce2ff;
+    transform: translateY(-2px);
+}
+
+.logout-btn:active {
+    transform: scale(0.98);
+}

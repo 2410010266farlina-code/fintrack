@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinTrack — Keuangan Pribadi</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+<body>
+<body>
+
+<section class="auth-screen" id="authScreen">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <span class="auth-brand-icon">✦</span>
+      <span>fintrack</span>
+    </div>
+
+    <div class="auth-heading">
+      <h1 id="authTitle">Selamat datang kembali!</h1>
+      <p id="authDescription">Masuk untuk mengelola keuanganmu.</p>
+    </div>
+
+    <form id="authForm">
+      <label>Email
+        <input type="email" id="authEmail" placeholder="nama@email.com" required>
+      </label>
+
+      <label>Password
+        <input type="password" id="authPassword" placeholder="Masukkan password" minlength="6" required>
+      </label>
+
+      <button type="submit" class="primary auth-submit" id="authSubmit">
+        Masuk
+      </button>
+    </form>
+
+    <p class="auth-switch" id="authSwitch">
+      Belum punya akun?
+      <button type="button" id="authToggle">Daftar sekarang</button>
+    </p>
+
+    <p class="auth-message" id="authMessage"></p>
+  </div>
+</section>
+
+<div class="app-shell auth-hidden">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">✦</span><span>fintrack</span></div>
+    <div class="side-label">MENU UTAMA</div>
+    <nav id="nav">
+      <button class="nav-item active" data-page="dashboard"><span>⌂</span> Dashboard</button>
+      <button class="nav-item" data-page="transactions"><span>↕</span> Transaksi</button>
+      <button class="nav-item" data-page="history"><span>▤</span> Riwayat</button>
+      <button class="nav-item" data-page="reports"><span>◔</span> Laporan</button>
+    </nav>
+    <div class="side-bottom"><div class="help-card"><div class="help-icon">☁</div><b>Kelola keuangan<br>lebih tenang.</b><p>Catat, pantau, dan rencanakan keuanganmu.</p></div>
+  <button type="button" id="logoutBtn" class="logout-btn">
+    Keluar dari Akun
+  </button>
+</div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">FINANCIAL OVERVIEW</div><h1 id="pageTitle">Dashboard</h1></div><div class="top-actions"><span class="date-chip">
+  ◷ &nbsp; <span id="currentDate">Memuat tanggal...</span>
+</span><button class="primary" id="addTop">＋ Transaksi baru</button></div></header>
+    <section class="page active" id="dashboard">
+      <div class="welcome"><div><h2>Halo, selamat datang! <span>✧</span></h2><p>Ini ringkasan kondisi keuanganmu hari ini.</p></div><div class="welcome-art">✦<span>✧</span></div></div>
+      <div class="stats-grid"><article class="stat-card balance"><div class="stat-head">Total saldo <span class="stat-symbol">◈</span></div><h2 id="balance">Rp 0</h2><div class="stat-foot">Saldo dari seluruh transaksi</div><div class="balance-wave">⌁</div></article><article class="stat-card"><div class="stat-head">Total pemasukan <span class="stat-symbol income-symbol">↗</span></div><h2 id="income">Rp 0</h2><div class="stat-foot"><span class="green-dot"></span> Uang yang diterima</div></article><article class="stat-card"><div class="stat-head">Total pengeluaran <span class="stat-symbol expense-symbol">↘</span></div><h2 id="expense">Rp 0</h2><div class="stat-foot"><span class="pink-dot"></span> Uang yang digunakan</div></article></div>
+      <div class="content-grid"><article class="panel chart-panel"><div class="panel-heading"><div><h3>Arus keuangan</h3><p>Ringkasan pemasukan & pengeluaran</p></div><span class="pill">Tahun ini</span></div><canvas id="flowChart"></canvas></article><article class="panel"><div class="panel-heading"><div><h3>Pengeluaran</h3><p>Berdasarkan kategori</p></div></div><canvas id="categoryChart"></canvas><div class="category-legend" id="legend"></div></article></div>
+      <article class="panel recent-panel"><div class="panel-heading"><div><h3>Transaksi terbaru</h3><p>Aktivitas keuangan terakhir</p></div><button class="text-btn" data-goto="history">Lihat semua →</button></div><div id="recentList"></div></article>
+    </section>
+    <section class="page" id="transactions"><article class="panel form-panel"><div class="panel-heading"><div><h3>Tambah transaksi</h3><p>Catat pemasukan atau pengeluaranmu</p></div></div><form id="transactionForm"><div class="type-switch"><button type="button" class="type-btn selected" data-type="expense">Pengeluaran</button><button type="button" class="type-btn" data-type="income">Pemasukan</button></div><input type="hidden" id="type" value="expense"><label>Nama transaksi<input id="title" placeholder="Contoh: Belanja bulanan" required></label><div class="form-row"><label>Nominal (Rp)<input id="amount" type="number" min="1" placeholder="0" required></label><label>Kategori<select id="category"><option>Makanan</option><option>Transportasi</option><option>Belanja</option><option>Tagihan</option><option>Hiburan</option><option>Pendidikan</option><option>Gaji</option><option>Hadiah</option><option>Lainnya</option></select></label></div><div class="form-row"><label>Tanggal<input id="date" type="date" required></label><label>Catatan<input id="note" placeholder="Opsional"></label></div><button class="primary submit-btn" type="submit">Simpan transaksi</button></form></article></section>
+    <section class="page" id="history"><article class="panel recent-panel"><div class="panel-heading"><div><h3>Riwayat transaksi</h3><p>Daftar seluruh transaksi yang tercatat</p></div><button class="primary" data-goto="transactions">＋ Tambah</button></div><div class="history-tools"><input id="search" placeholder="⌕  Cari transaksi..."><select id="filter"><option value="all">Semua transaksi</option><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select></div><div id="historyList"></div></article></section>
+    <section class="page" id="reports"><div class="welcome"><div><h2>Laporan keuangan <span>✧</span></h2><p>Kenali pola keuanganmu melalui ringkasan visual.</p></div></div><div class="stats-grid"><article class="stat-card"><div class="stat-head">Pemasukan</div><h2 id="reportIncome">Rp 0</h2></article><article class="stat-card"><div class="stat-head">Pengeluaran</div><h2 id="reportExpense">Rp 0</h2></article><article class="stat-card balance"><div class="stat-head">Selisih</div><h2 id="reportBalance">Rp 0</h2></article></div><article class="panel chart-panel report-chart"><div class="panel-heading"><div><h3>Analisis kategori</h3><p>Distribusi pengeluaran</p></div></div><canvas id="reportCategory"></canvas></article></section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="auth.js"></script>
+<script src="script.js"></script>
+</body></html>
